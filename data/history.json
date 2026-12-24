@@ -1,0 +1,225 @@
+{
+  "repo": "guojijun/ComfyUI_GJJ_Nodes",
+  "commits_fetched": 100,
+  "latest_commit": "c24a235ab918a01a5672d3ca689663d5c752b7d0",
+  "history": [
+    {
+      "sha": "c24a235ab918a01a5672d3ca689663d5c752b7d0",
+      "date": "2026-11-28T12:04:33Z",
+      "message": "增加minimax-image",
+      "node_count": 328
+    },
+    {
+      "sha": "f4be43cc1ff161651be153010c94c41267226c55",
+      "date": "2026-11-26T12:53:35Z",
+      "message": "RelayVSR视频放大",
+      "node_count": 328
+    },
+    {
+      "sha": "ac68f198b177300b10ac5413cca6bb77d2d52dd5",
+      "date": "2026-11-26T06:03:07Z",
+      "message": "fix: improve nodeOutputStore discovery and image sync",
+      "node_count": 328
+    },
+    {
+      "sha": "ffc33bd9ee042a9ab86eca6b7dbe3b5cbf1240f3",
+      "date": "2026-10-19T14:29:23Z",
+      "message": "chore: 添加3D相机生成多角度工作流并删除旧版本",
+      "node_count": 328
+    },
+    {
+      "sha": "7f024ebc6b87c989ca911ce19f510ee491f35911",
+      "date": "2026-10-12T04:40:18Z",
+      "message": "build: add 3D image generation workflow screenshot",
+      "node_count": 328
+    },
+    {
+      "sha": "a739bdabd959c5d6d1fa317d89a9aad323d01803",
+      "date": "2026-10-04T00:30:41Z",
+      "message": "feat: 新增 Ming 图像模型支持并完善 YuE2 歌词 SRT 模型统计",
+      "node_count": 328
+    },
+    {
+      "sha": "4e7bde32d3fe6c765b89b5fece528cf8f1a42b5e",
+      "date": "2026-08-19T03:58:21Z",
+      "message": "fix: 修复全局LGraphCanvas获取失败导致的连线绘制问题",
+      "node_count": 328
+    },
+    {
+      "sha": "0ab8e6677042454a4796fb5ae33d353722b6c128",
+      "date": "2026-08-11T09:12:54Z",
+      "message": "feat: 添加百度ERNIE-Image Turbo文生图模型支持",
+      "node_count": 328
+    },
+    {
+      "sha": "6a5908c1ae510330204e0804a1a6ec12af7166e8",
+      "date": "2026-08-06T15:05:28Z",
+      "message": "feat: 新增多角色@提及功能、Bernini节点多参考媒体支持，优化文件名处理",
+      "node_count": 328
+    },
+    {
+      "sha": "c322d2cd290f21d0eb8b58618606a85039eefa13",
+      "date": "2026-08-02T11:34:41Z",
+      "message": "feat: 新增媒体拖拽、库缩略、预览缓存等多模块功能，优化分镜与台词生成",
+      "node_count": 328
+    },
+    {
+      "sha": "3321ce1fe43824c79bf92880051e001aa80916f4",
+      "date": "2026-07-29T11:24:27Z",
+      "message": "feat: 新增多视图生成参数配置，更新工作流模型统计与工作流文件",
+      "node_count": null
+    }
+  ],
+  "recent_commits": [
+    {
+      "sha": "c24a235a",
+      "date": "2026-11-28",
+      "message": "增加minimax-image"
+    },
+    {
+      "sha": "f4be43cc",
+      "date": "2026-11-26",
+      "message": "RelayVSR视频放大"
+    },
+    {
+      "sha": "ac68f198",
+      "date": "2026-11-26",
+      "message": "fix: improve nodeOutputStore discovery and image sync"
+    },
+    {
+      "sha": "ffc33bd9",
+      "date": "2026-10-19",
+      "message": "chore: 添加3D相机生成多角度工作流并删除旧版本"
+    },
+    {
+      "sha": "c3b17a97",
+      "date": "2026-10-19",
+      "message": "feat: 添加创建边界框画布和3D相机多角度生成节点"
+    },
+    {
+      "sha": "eeb68bd8",
+      "date": "2026-10-18",
+      "message": "feat: 新增 Flux3、MOSS-Image 及 Qwen-Image 2.1 Turbo 模型族支持"
+    },
+    {
+      "sha": "7f024ebc",
+      "date": "2026-10-12",
+      "message": "build: add 3D image generation workflow screenshot"
+    },
+    {
+      "sha": "4905036b",
+      "date": "2026-10-09",
+      "message": "feat: 为 Pixal3D 节点新增智能多视图功能"
+    },
+    {
+      "sha": "d716f498",
+      "date": "2026-10-09",
+      "message": "chore: 更新节点使用统计数据"
+    },
+    {
+      "sha": "a739bdab",
+      "date": "2026-10-04",
+      "message": "feat: 新增 Ming 图像模型支持并完善 YuE2 歌词 SRT 模型统计"
+    },
+    {
+      "sha": "200db21a",
+      "date": "2026-09-27",
+      "message": "feat(yue2): 为音乐生成器添加歌词 SRT 对齐与前端高亮显示功能"
+    },
+    {
+      "sha": "7fb91241",
+      "date": "2026-09-27",
+      "message": "feat: 新增YuE2音乐生成器节点并重构现有音频节点的UI管理"
+    },
+    {
+      "sha": "d881ec5e",
+      "date": "2026-09-21",
+      "message": "feat: add Qwen-Image 2.1 model support and optimize transparency handling"
+    },
+    {
+      "sha": "1aec7bf6",
+      "date": "2026-09-20",
+      "message": "feat(gjj_3d_pixal3d_trellis2): add geometry refine steps support"
+    },
+    {
+      "sha": "65e31334",
+      "date": "2026-09-13",
+      "message": "chore: update workflow presets and user settings"
+    },
+    {
+      "sha": "4e7bde32",
+      "date": "2026-08-19",
+      "message": "fix: 修复全局LGraphCanvas获取失败导致的连线绘制问题"
+    },
+    {
+      "sha": "429a8b04",
+      "date": "2026-08-18",
+      "message": "refactor(gjj_nodes): 优化对齐计算逻辑并更新搜索预设与提示词格式"
+    },
+    {
+      "sha": "91f4ea3c",
+      "date": "2026-08-18",
+      "message": "chore: 批量更新节点配置、依赖与文档说明"
+    },
+    {
+      "sha": "bb19e998",
+      "date": "2026-08-17",
+      "message": "feat: 新增MiniMax H3音频驱动节点，优化对白处理与提示词规则"
+    },
+    {
+      "sha": "cb0e83b1",
+      "date": "2026-08-16",
+      "message": "refactor(gjj_gemma_text_generate): 优化模型选择逻辑，新增音频转帧数节点"
+    },
+    {
+      "sha": "58e2d4a4",
+      "date": "2026-08-16",
+      "message": "fix(nodes): add qwen3.8 model family support"
+    },
+    {
+      "sha": "63ec1efd",
+      "date": "2026-08-15",
+      "message": "feat: add support for LTX2.5 models and update related configs"
+    },
+    {
+      "sha": "6aa1ba74",
+      "date": "2026-08-15",
+      "message": "chore: update tts branch config and workflow images"
+    },
+    {
+      "sha": "abdfb9f2",
+      "date": "2026-08-14",
+      "message": "feat: 新增正则提取节点、MiniMax Music3/ACE-Step音频加载器，更新预设与配置"
+    },
+    {
+      "sha": "2a9a39c4",
+      "date": "2026-08-13",
+      "message": "feat(ltx2.5): 新增MSR多图参考视频生成功能，完善节点逻辑与UI"
+    },
+    {
+      "sha": "70aa33b6",
+      "date": "2026-08-13",
+      "message": "feat: 添加LTX2.5多图参考视频生成节点及相关功能"
+    },
+    {
+      "sha": "d4ab76cf",
+      "date": "2026-08-12",
+      "message": "chore(workflows): 删除两张过期的首尾帧演示图片"
+    },
+    {
+      "sha": "00b9c922",
+      "date": "2026-08-12",
+      "message": "chore(presets+workflows): update workflow screenshot naming and clean old assets"
+    },
+    {
+      "sha": "0984f8e3",
+      "date": "2026-08-12",
+      "message": "feat: add LTX2.5相关节点与工作流，优化模型统计与下载逻辑"
+    },
+    {
+      "sha": "fd4eb459",
+      "date": "2026-08-11",
+      "message": "refactor: 批量优化多个模块的稳定性与功能完善"
+    }
+  ]
+}

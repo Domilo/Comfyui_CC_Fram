@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comfyui_CC_Fram · GJJ 节点工作台</title>
+<style>
+:root{
+  --bg:#0e1116; --panel:#161b22; --panel2:#1c222b; --line:#2a323d; --line2:#37414f;
+  --fg:#e8edf4; --muted:#93a1b3; --dim:#64748b; --accent:#ff647d; --accent2:#38d9a9;
+  --warn:#f5b641; --blue:#5aa9ff; --mono:ui-monospace,SFMono-Regular,Consolas,"Cascadia Code",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:6px 12px;transition:.15s}
+button:hover{border-color:var(--accent);color:#fff}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{filter:brightness(1.12)}
+button.ghost{background:transparent;border-color:var(--line)}
+input,select,textarea{background:#0d1117;border:1px solid var(--line2);border-radius:6px;padding:7px 10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+code,.mono{font-family:var(--mono)}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{font-size:16px;font-weight:700;letter-spacing:.2px}
+.brand b{color:var(--accent)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.badge{font-size:11px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:3px 10px}
+.badge b{color:var(--fg)}
+nav{display:flex;gap:4px;background:var(--panel);border-bottom:1px solid var(--line);padding:0 20px;position:sticky;top:57px;z-index:9}
+nav button{border:none;border-radius:0;background:transparent;padding:11px 18px;color:var(--muted);border-bottom:2px solid transparent}
+nav button.active{color:var(--fg);border-bottom-color:var(--accent);background:rgba(255,100,125,.06)}
+main{padding:18px 20px 40px;max-width:1680px;margin:0 auto}
+.view{display:none}.view.active{display:block}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input[type=search]{flex:1;min-width:260px;font-size:14px;padding:9px 12px}
+select{max-width:260px}
+.hint{color:var(--dim);font-size:12px}
+.split{display:grid;grid-template-columns:minmax(420px,1.05fr) minmax(420px,1fr);gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card>h3{margin:0;padding:11px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);background:var(--panel2);display:flex;align-items:center;justify-content:space-between}
+.card>.body{padding:14px}
+.scroll{max-height:72vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel2);z-index:1}
+tr.click{cursor:pointer}
+tr.click:hover{background:rgba(255,100,125,.07)}
+tr.sel{background:rgba(255,100,125,.13)}
+.tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;border:1px solid var(--line2);color:var(--muted);margin:1px 3px 1px 0;white-space:nowrap}
+#diffRows td:nth-child(2),#diffRows td:nth-child(3),#diffRows td:nth-child(4),#diffRows td:nth-child(7),
+#diffRows th:nth-child(2),#diffRows th:nth-child(3),#diffRows th:nth-child(4),#diffRows th:nth-child(7){white-space:nowrap}
+.tag.ok{color:var(--accent2);border-color:#1d6b55;background:rgba(56,217,169,.08)}
+.tag.no{color:var(--warn);border-color:#6b4d1d;background:rgba(245,182,65,.08)}
+.tag.blue{color:var(--blue);border-color:#29507d;background:rgba(90,169,255,.08)}
+.tag.red{color:var(--accent);border-color:#7b3242;background:rgba(255,100,125,.08)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:12px;margin-bottom:12px}
+.kv .k{color:var(--dim)}
+.field{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--panel2)}
+.field .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.field .name{font-weight:600;font-family:var(--mono);color:var(--fg)}
+.field .meta{color:var(--dim);font-size:11px}
+.field .desc{color:var(--muted);font-size:12px}
+pre{background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-height:52vh;font:12px/1.55 var(--mono);color:#d7e2f0;white-space:pre}
+textarea{width:100%;min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.stat .n{font-size:22px;font-weight:700;color:var(--accent)}
+.stat .l{color:var(--muted);font-size:11px;margin-top:2px}
+.step{display:flex;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);margin-bottom:9px}
+.step .idx{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.step .ttl{font-weight:600}
+.warnbox{background:rgba(245,182,65,.08);border:1px solid #6b4d1d;border-radius:8px;padding:9px 12px;color:#f7d08a;margin:8px 0;font-size:12px}
+.linkrow{font:12px var(--mono);color:var(--muted);padding:3px 0}
+.chip{border:1px solid var(--line2);background:var(--panel2);border-radius:16px;padding:3px 10px;font-size:11px;color:var(--muted)}
+.chip:hover{color:#fff;border-color:var(--accent)}
+input.mini,select.mini{padding:4px 7px;font-size:12px}
+.row-line{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.row-line button{padding:4px 9px;font-size:11px}
+footer{color:var(--dim);font-size:11px;text-align:center;padding:18px;border-top:1px solid var(--line)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#333d4a;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Comfyui_CC_Fram</b> · GJJ 节点工作台</div>
+  <div class="badges" id="badges"></div>
+  <button id="btnRefresh" title="重新采集本机 ComfyUI 接口与模型">刷新本机接口</button>
+</header>
+<nav>
+  <button class="active" data-v="search">节点检索</button>
+  <button data-v="plan">工作流规划</button>
+  <button data-v="diff">接口对照</button>
+  <button data-v="design">新节点设计</button>
+</nav>
+<main>
+<!-- 节点检索 -->
+<section class="view active" id="v-search">
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜索节点键 / 显示名 / 功能 / 参数 / 模型文件 / 源码…">
+    <select id="fCat"><option value="">全部分类</option></select>
+    <select id="fModel"><option value="">全部模型目录</option></select>
+    <select id="fState"><option value="">全部状态</option><option value="present">本机已注册</option><option value="missing">本机未安装</option></select>
+    <span class="hint" id="countHint"></span>
+  </div>
+  <div class="split">
+    <div class="card"><h3>节点列表 <span id="listCount" class="hint"></span></h3>
+      <div class="scroll"><table><thead><tr><th>节点键</th><th>显示名 / 功能</th><th>分类</th><th>模型</th></tr></thead><tbody id="nodeRows"></tbody></table></div>
+    </div>
+    <div class="card"><h3>节点详情 <span id="detailId" class="hint"></span></h3><div class="body scroll" id="detail"><div class="hint">点击左侧节点查看详情</div></div></div>
+  </div>
+</section>
+<!-- 工作流规划 -->
+<section class="view" id="v-plan">
+  <div class="card" style="margin-bottom:14px"><h3>按目标规划 GJJ 工作流</h3><div class="body">
+    <div class="row-line">
+      <input id="goal" style="flex:1;min-width:300px" placeholder="例如：文生图后用 Krea2 局部重绘并放大；视频去水印；音频转帧数控制视频长度">
+      <select id="maxSteps"><option value="3">最多 3 步</option><option value="5" selected>最多 5 步</option><option value="8">最多 8 步</option></select>
+      <button class="primary" id="btnPlan">规划工作流</button>
+    </div>
+    <div class="row-line" id="examples"></div>
+  </div></div>
+  <div id="planOut"></div>
+</section>
+<!-- 接口对照 -->
+<section class="view" id="v-diff">
+  <div class="stat-row" id="diffStats"></div>
+  <div class="toolbar">
+    <input type="search" id="dq" placeholder="筛选节点键 / 显示名 / 源码…">
+    <select id="dfilter"><option value="all">全部对照</option><option value="missing">本机未安装</option><option value="model">缺模型目录</option><option value="dep">有外部依赖</option><option value="hit">命中本机模型</option></select>
+    <span class="hint" id="diffCount"></span>
+  </div>
+  <div class="card"><h3>静态定义 vs 本机 ComfyUI 实时接口</h3>
+    <div class="scroll" style="max-height:62vh"><table><thead><tr><th>节点键</th><th>运行时</th><th>输入(静/运)</th><th>缺失模型目录</th><th>命中本机模型</th><th>外部依赖</th><th>源码</th></tr></thead><tbody id="diffRows"></tbody></table></div>
+  </div>
+</section>
+<!-- 新节点设计 -->
+<section class="view" id="v-design">
+  <div class="split">
+    <div class="card"><h3>新节点定义</h3><div class="body">
+      <div class="grid2">
+        <div><label class="hint">节点键（class_type）</label><br><input id="dId" style="width:100%" value="GJJ_NewWorkflowHelper"></div>
+        <div><label class="hint">显示名</label><br><input id="dName" style="width:100%" value="GJJ · 新工作流辅助"></div>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div><label class="hint">分类</label><br><input id="dCat" style="width:100%" value="GJJ/🔧 工作流辅助与其他"></div>
+        <div><label class="hint">主函数名</label><br><input id="dFn" style="width:100%" value="run"></div>
+      </div>
+      <div style="margin-top:10px"><label class="hint">功能描述</label><br><input id="dDesc" style="width:100%" value="示例：对输入图像执行自定义处理并返回结果"></div>
+      <div style="margin-top:10px"><label class="hint">模型目录依赖（逗号分隔，如 loras,checkpoints，留空表示无）</label><br><input id="dModels" style="width:100%" placeholder="loras,checkpoints"></div>
+      <div style="margin-top:14px"><b>输入参数</b> <button id="addIn" style="float:right">+ 添加输入</button></div>
+      <div id="inList" style="margin-top:8px"></div>
+      <div style="margin-top:14px"><b>输出槽</b> <button id="addOut" style="float:right">+ 添加输出</button></div>
+      <div id="outList" style="margin-top:8px"></div>
+      <div class="row-line" style="margin-top:14px">
+        <label><input type="checkbox" id="dOutNode"> 输出节点 (OUTPUT_NODE)</label>
+        <button class="primary" id="btnGen">生成节点源码</button>
+        <button id="btnDownload" disabled>下载 .py</button>
+      </div>
+      <div id="designMsg"></div>
+    </div></div>
+    <div class="card"><h3>生成结果 <span id="designFile" class="hint"></span></h3><div class="body">
+      <div id="compat"></div>
+      <pre id="code">点击「生成节点源码」查看符合 GJJ 规范的类模板…</pre>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer>Comfyui_CC_Fram · 源码静态解析 + 本机 ComfyUI 接口对照 · 所有数据均来自本地与公开仓库，不修改 ComfyUI 原文件</footer>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let KB=[], DIFF={}, META={}, LOCAL={}, SELECTED=null, LAST_CODE='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function setView(v){$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));$$('.view').forEach(e=>e.classList.toggle('active',e.id==='v-'+v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);}
+$$('nav button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+
+async function init(){
+  const [ov,nodes]=await Promise.all([fetch('/api/overview').then(r=>r.json()),fetch('/api/nodes').then(r=>r.json())]);
+  META=ov; KB=nodes.nodes; DIFF=nodes.diff; LOCAL=ov.local;
+  $('#badges').innerHTML=[
+    `<span class="badge">源码静态注册 <b>${KB.length}</b></span>`,
+    `<span class="badge">README 标称 <b>${ov.version.readme_claimed}</b> · +${ov.version.delta}</span>`,
+    `<span class="badge">本机 ComfyUI <b>${LOCAL.comfy_version}</b> · ${LOCAL.object_info_count} 节点</span>`,
+    `<span class="badge">GJJ 在线 <b style="color:${LOCAL.gjj_runtime_nodes?'var(--accent2)':'var(--warn)'}">${LOCAL.gjj_runtime_nodes}</b></span>`,
+    `<span class="badge">commit <b>${ov.version.commit}</b></span>`
+  ].join('');
+  const cats=[...new Set(KB.map(n=>n.category))].sort(), models=Object.keys(nodes.model_folders);
+  $('#fCat').innerHTML='<option value="">全部分类</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  $('#fModel').innerHTML='<option value="">全部模型目录</option>'+models.map(c=>`<option value="${esc(c)}">${esc(c)} (${nodes.model_folders[c]})</option>`).join('');
+  renderList(); renderDiff(); renderExamples();
+  addInputRow({name:'image',type:'IMAGE',tooltip:'输入图像'}); addOutputRow();
+  if(KB.length) selectNode(KB[0].id);
+  const hv=location.hash.slice(1);
+  if(['search','plan','diff','design'].includes(hv))setView(hv);
+}
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase(), cat=$('#fCat').value, mod=$('#fModel').value, st=$('#fState').value;
+  const list=KB.filter(n=>{
+    if(cat&&n.category!==cat)return false;
+    if(mod&&!n.model_requirements.folders.includes(mod))return false;
+    if(st&&(DIFF[n.id]?.runtime_status||'missing')!==st)return false;
+    if(!q)return true;
+    const hay=[n.id,n.display_name,n.normalized_display_name,n.description,n.readme_description,n.category,
+      ...n.model_requirements.folders,...n.model_requirements.files,n.source.file,
+      ...Object.keys(n.inputs.required),...Object.keys(n.inputs.optional)].join(' ').toLowerCase();
+    return q.split(/\s+/).every(t=>hay.includes(t));
+  });
+  $('#listCount').textContent=`${list.length} / ${KB.length}`;
+  $('#nodeRows').innerHTML=list.map(n=>`<tr class="click ${SELECTED===n.id?'sel':''}" data-id="${esc(n.id)}">
+    <td class="mono">${esc(n.id)}</td>
+    <td><div>${esc(n.normalized_display_name||n.display_name)}</div><div class="hint">${esc((n.readme_description||n.description).slice(0,68))}</div></td>
+    <td class="hint">${esc(n.category)}</td>
+    <td>${n.model_requirements.folders.slice(0,3).map(f=>`<span class="tag blue">${esc(f)}</span>`).join('')}</td></tr>`).join('');
+  $$('#nodeRows tr').forEach(tr=>tr.onclick=()=>selectNode(tr.dataset.id));
+}
+function selectNode(id){
+  SELECTED=id; const n=KB.find(x=>x.id===id), d=DIFF[id]||{};
+  $$('#nodeRows tr').forEach(tr=>tr.classList.toggle('sel',tr.dataset.id===id));
+  $('#detailId').textContent=id;
+  const fields=(sec)=>Object.entries(n.inputs[sec]).map(([k,v])=>`<div class="field"><div class="top">
+      <span class="name">${esc(k)}</span><span class="tag">${esc(v.type)}</span>
+      ${v.default!==undefined?`<span class="meta">默认: ${esc(JSON.stringify(v.default).slice(0,80))}</span>`:''}
+      ${v.min!==undefined?`<span class="meta">min ${v.min} / max ${v.max} / step ${v.step}</span>`:''}
+      ${sec==='optional'?'<span class="tag blue">可选</span>':''}
+    </div><div class="desc">${esc(v.tooltip||v.display_name||v.options_expr||'')}</div>
+    ${Array.isArray(v.options)&&v.options.length?`<div class="meta">选项(${v.options.length}): ${esc(v.options.slice(0,10).join(' | '))}</div>`:''}
+    </div>`).join('');
+  $('#detail').innerHTML=`
+    <div style="font-size:16px;font-weight:700;margin-bottom:6px">${esc(n.normalized_display_name||n.display_name)}</div>
+    <div class="hint mono" style="margin-bottom:10px">${esc(n.id)} · ${esc(n.class_name)}</div>
+    <p style="margin:0 0 12px">${esc(n.readme_description||n.description)}</p>
+    <div class="kv">
+      <div class="k">分类</div><div>${esc(n.category)} ${n.readme_section?`<span class="tag">${esc(n.readme_section)}</span>`:''}</div>
+      <div class="k">功能函数</div><div class="mono">${esc(n.function)}() ${n.output_node?'<span class="tag red">OUTPUT_NODE</span>':''}</div>
+      <div class="k">源码位置</div><div class="mono">${esc(n.source.file)}:${n.source.class_line||'?'}（INPUT_TYPES:${n.source.input_types_line||'动态'} / 主函数:${n.source.function_line||'?'}）</div>
+      <div class="k">本机状态</div><div>${d.runtime_status==='present'?'<span class="tag ok">已注册</span>':'<span class="tag no">未安装</span>'} 静态输入 ${n.inputs.required.length+n.inputs.optional.length} / 输出 ${n.outputs.length}</div>
+      <div class="k">模型需求</div><div>${n.model_requirements.folders.map(f=>`<span class="tag blue">${esc(f)}</span>`).join('')||'<span class="hint">无明确目录</span>'}
+        ${n.model_requirements.files.length?`<div class="hint" style="margin-top:4px">默认/引用文件: ${esc(n.model_requirements.files.slice(0,6).join(', '))}</div>`:''}</div>
+      ${d.local_model_hits?.length?`<div class="k">本机命中</div><div class="tag ok">${esc(d.local_model_hits.slice(0,4).join(', '))}</div>`:''}
+      ${d.missing_model_folders?.length?`<div class="k">缺失目录</div><div class="tag no">${esc(d.missing_model_folders.join(', '))}</div>`:''}
+      ${n.optional_module?'<div class="k">可选模块</div><div class="tag no">缺依赖时跳过，不影响整包</div>':''}
+      <div class="k">文档对照</div><div>${n.in_readme_list?`<span class="tag ok">README 清单命中 (${esc(n.readme_match_mode)})</span>`:'<span class="tag no">README 未列出（新增/别名）</span>'}</div>
+    </div>
+    <b>输出</b><div style="margin:6px 0 12px">${n.outputs.length?n.outputs.map(o=>`<span class="tag blue">#${o.index} ${esc(o.name||'out')}: ${esc(o.type)}</span>`).join(''):'<span class="hint">无输出 / 前端执行节点</span>'}</div>
+    <b>必填输入 (${Object.keys(n.inputs.required).length})</b><div style="margin:6px 0 12px">${fields('required')||'<span class="hint">无</span>'}</div>
+    <b>可选输入 (${Object.keys(n.inputs.optional).length})</b><div>${fields('optional')||'<span class="hint">无</span>'}</div>`;
+}
+$('#q').oninput=renderList; $('#fCat').onchange=renderList; $('#fModel').onchange=renderList; $('#fState').onchange=renderList;
+
+function renderExamples(){
+  const ex=['文生图并高清放大','视频去水印','音频转帧数','局部重绘与遮罩','提示词生成与翻译','3D 模型生成'];
+  $('#examples').innerHTML='<span class="hint">示例：</span>'+ex.map(s=>`<button class="chip" data-g="${esc(s)}">${esc(s)}</button>`).join('');
+  $$('#examples .chip').forEach(b=>b.onclick=()=>{$('#goal').value=b.dataset.g;doPlan();});
+}
+async function doPlan(){
+  const goal=$('#goal').value.trim(); if(!goal)return;
+  $('#planOut').innerHTML='<div class="hint">规划中…</div>';
+  const r=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({goal,max_steps:+$('#maxSteps').value})}).then(x=>x.json());
+  const steps=r.steps.map(s=>`<div class="step"><div class="idx">${s.step}</div><div style="flex:1">
+    <div class="ttl">${esc(s.display_name)} <span class="mono hint">${esc(s.id)}</span>
+      ${s.runtime_status==='present'?'<span class="tag ok">在线</span>':'<span class="tag no">未安装</span>'}
+      ${s.model_ready?'<span class="tag ok">模型就绪</span>':'<span class="tag no">模型待查</span>'}</div>
+    <div class="hint">${esc(s.description.slice(0,140))}</div>
+    <div style="margin-top:5px"><span class="tag blue">${esc(s.category)}</span><span class="tag">匹配: ${esc(s.reason)}</span>
+      <span class="tag">输入 ${s.inputs.required.length} 必填 / ${s.inputs.optional.length} 可选</span>
+      <span class="tag">输出 ${s.outputs.map(o=>esc(o.type)).join(',')||'—'}</span>
+      ${s.model_folders.map(f=>`<span class="tag blue">${esc(f)}</span>`).join('')}
+      <span class="tag">${esc(s.source)}</span></div>
+  </div></div>`).join('');
+  $('#planOut').innerHTML=`
+    <div class="split">
+      <div class="card"><h3>规划步骤（${r.steps.length}） <button id="copyDraft" class="ghost">复制 API 草案</button></h3><div class="body">
+        ${r.warnings?.length?`<div class="warnbox">${r.warnings.map(w=>'• '+esc(w)).join('<br>')}</div>`:''}
+        ${steps||'<div class="hint">无匹配步骤</div>'}
+        <b style="display:block;margin-top:12px">建议连线（${r.links.length}）</b>
+        ${r.links.map(l=>`<div class="linkrow">步骤 ${l.from_step}#${l.from_slot} → 步骤 ${l.to_step}.${esc(l.to_field)} <span class="hint">(${esc(l.type)})</span></div>`).join('')||'<div class="hint">无自动连线</div>'}
+      </div></div>
+      <div class="card"><h3>ComfyUI API Prompt 草案</h3><div class="body"><pre>${esc(JSON.stringify(r.prompt_draft,null,2))}</pre>
+        <div class="hint" style="margin-top:8px">草案由静态默认值与类型兼容连线自动拼装；部署 GJJ 源码后可导入 ComfyUI 继续编辑。</div></div></div>
+    </div>`;
+  const cp=$('#copyDraft'); if(cp)cp.onclick=()=>navigator.clipboard.writeText(JSON.stringify(r.prompt_draft,null,2));
+}
+$('#btnPlan').onclick=doPlan; $('#goal').onkeydown=e=>{if(e.key==='Enter')doPlan();};
+
+function renderDiff(){
+  const s=META.diff_summary;
+  $('#diffStats').innerHTML=[
+    ['静态注册节点',s.total_static],['本机运行时在线',s.runtime_present],['本机未安装',s.runtime_missing],
+    ['缺模型目录',s.with_missing_model_folders],['命中本机模型',s.with_local_model_hits],['本机节点总数',s.local_object_info_count]
+  ].map(([l,n])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  drawDiffRows();
+}
+function drawDiffRows(){
+  const q=$('#dq').value.trim().toLowerCase(), f=$('#dfilter').value;
+  const items=Object.values(DIFF).filter(x=>{
+    if(f==='missing'&&x.runtime_status!=='missing')return false;
+    if(f==='model'&&!x.missing_model_folders.length)return false;
+    if(f==='dep'&&!x.external_python_deps.length)return false;
+    if(f==='hit'&&!x.local_model_hits.length)return false;
+    if(!q)return true;
+    return [x.id,x.display_name,x.source_file].join(' ').toLowerCase().includes(q);
+  });
+  $('#diffCount').textContent=`${items.length} / ${Object.keys(DIFF).length}`;
+  $('#diffRows').innerHTML=items.map(x=>`<tr><td class="mono">${esc(x.id)}</td>
+    <td>${x.runtime_status==='present'?'<span class="tag ok">在线</span>':'<span class="tag no">未安装</span>'}</td>
+    <td>${x.static_input_count}/${x.runtime_input_count}</td>
+    <td>${x.missing_model_folders.map(t=>`<span class="tag no">${esc(t)}</span>`).join('')||'—'}</td>
+    <td>${x.local_model_hits.slice(0,2).map(t=>`<span class="tag ok">${esc(t)}</span>`).join('')||'—'}</td>
+    <td>${x.external_python_deps.map(t=>`<span class="tag blue">${esc(t)}</span>`).join('')||'—'}</td>
+    <td class="mono hint">${esc(x.source_file)}</td></tr>`).join('');
+}
+$('#dq').oninput=drawDiffRows; $('#dfilter').onchange=drawDiffRows;
+
+function addInputRow(data={}){
+  const div=document.createElement('div'); div.className='row-line';
+  div.innerHTML=`<input class="mini in-name" placeholder="参数名" style="width:130px" value="${esc(data.name||'')}">
+    <input class="mini in-type" placeholder="类型" style="width:110px" value="${esc(data.type||'STRING')}">
+    <input class="mini in-def" placeholder="默认值" style="width:90px" value="${esc(data.default||'')}">
+    <input class="mini in-tip" placeholder="中文提示 tooltip" style="flex:1;min-width:130px" value="${esc(data.tooltip||'')}">
+    <select class="mini in-req"><option value="1">必填</option><option value="0">可选</option></select>
+    <button class="del">×</button>`;
+  if(data.required===false)div.querySelector('.in-req').value='0';
+  div.querySelector('.del').onclick=()=>div.remove();
+  $('#inList').append(div);
+}
+function addOutputRow(data={}){
+  const div=document.createElement('div'); div.className='row-line';
+  div.innerHTML=`<input class="mini out-type" placeholder="输出类型" style="width:130px" value="${esc(data.type||'IMAGE')}">
+    <input class="mini out-name" placeholder="输出名称" style="flex:1" value="${esc(data.name||'')}">
+    <button class="del">×</button>`;
+  div.querySelector('.del').onclick=()=>div.remove();
+  $('#outList').append(div);
+}
+$('#addIn').onclick=()=>addInputRow(); $('#addOut').onclick=()=>addOutputRow();
+
+async function genNode(){
+  const inputs=$$('#inList .row-line').map(d=>({name:d.querySelector('.in-name').value.trim(),
+    type:d.querySelector('.in-type').value.trim()||'STRING',default:d.querySelector('.in-def').value.trim(),
+    tooltip:d.querySelector('.in-tip').value.trim(),required:d.querySelector('.in-req').value==='1'})).filter(x=>x.name);
+  const outputs=$$('#outList .row-line').map(d=>({type:d.querySelector('.out-type').value.trim()||'IMAGE',
+    name:d.querySelector('.out-name').value.trim()})).filter(x=>x.type);
+  const body={node_id:$('#dId').value.trim(),display_name:$('#dName').value.trim(),
+    category:$('#dCat').value.trim(),description:$('#dDesc').value.trim(),function_name:$('#dFn').value.trim()||'run',
+    inputs,outputs,output_node:$('#dOutNode').checked,
+    model_folders:$('#dModels').value.split(',').map(s=>s.trim()).filter(Boolean)};
+  const r=await fetch('/api/generate-node',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(x=>x.json());
+  LAST_CODE=r.code; $('#code').textContent=r.code; $('#designFile').textContent=r.suggested_file;
+  $('#btnDownload').disabled=false;
+  $('#designMsg').innerHTML=r.conflicts.length?`<div class="warnbox">${r.conflicts.map(c=>'• '+esc(c)).join('<br>')}</div>`:
+    '<div class="tag ok" style="margin-top:8px">节点键无冲突，符合 GJJ 规范</div>';
+  $('#compat').innerHTML=r.compatibility.map(c=>`<div style="margin-bottom:5px"><span class="tag blue">${esc(c.direction)} ${esc(c.type)}</span>
+    <span class="hint">${c.examples.length?'本机示例: '+esc(c.examples.slice(0,4).join(', ')):'本机暂无匹配类型'}</span></div>`).join('')
+    +(r.missing_model_folders.length?`<div class="warnbox">本机缺失模型目录: ${esc(r.missing_model_folders.join(', '))}</div>`:'');
+}
+$('#btnGen').onclick=genNode;
+$('#btnDownload').onclick=()=>{
+  const blob=new Blob([LAST_CODE],{type:'text/x-python;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=($('#dId').value.trim()||'GJJ_NewNode').toLowerCase()+'.py';a.click();
+};
+$('#btnRefresh').onclick=async()=>{
+  $('#btnRefresh').disabled=true;$('#btnRefresh').textContent='采集中…';
+  const r=await fetch('/api/refresh-local',{method:'POST'}).then(x=>x.json());
+  $('#btnRefresh').disabled=false;$('#btnRefresh').textContent='刷新本机接口';
+  if(r.ok){await init();alert(`已重新采集本机接口：${r.object_info_count} 个节点，来源 ${r.source}，GJJ 在线 ${r.gjj_runtime_nodes}`);}
+  else alert('采集失败：'+(r.stderr||'unknown'));
+};
+init();
+</script>
+</body>
+</html>
