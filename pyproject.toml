@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-cc-fram"
+version = "1.0.0"
+description = "CC Fram — clean, minimal ComfyUI custom nodes for image, video, audio, prompting and workflow utilities."
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.urls]
+Repository = "https://github.com/Domilo/Comfyui_CC_Fram"
+Documentation = "https://github.com/Domilo/Comfyui_CC_Fram#readme"
+"Bug Tracker" = "https://github.com/Domilo/Comfyui_CC_Fram/issues"
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.comfy]
+PublisherId = "Domilo"
+DisplayName = "CC Fram"
