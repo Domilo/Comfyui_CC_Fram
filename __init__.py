@@ -1,12 +1,7 @@
 print("[CC Fram] 节点包加载中...")
 import traceback
 from .nodes import *
-
-# 使用 ComfyUI 系统通用界面：不挂载本包自定义前端扩展（js/ 下的 241 个脚本）。
-# 这些脚本会绘制自定义按钮/配色/图标与固定高度文本框，造成图标缺失、
-# 界面杂乱、文本框不自适应。禁用后节点由 ComfyUI 原生控件渲染。
-# 如需恢复自定义界面，改回 WEB_DIRECTORY = "./js" 并重启 ComfyUI。
-WEB_DIRECTORY = None
+WEB_DIRECTORY = "./js"
 def _serialize_help_value(value):
 	if value is None or isinstance(value, (str, int, float, bool)):
 		return value
