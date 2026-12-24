@@ -194,8 +194,8 @@ import { api } from "/scripts/api.js";
 			const parts = candidate.split(/[.\\/]+/).filter(Boolean);
 			const customIndex = parts.findIndex((part) => /^custom_nodes$/i.test(part));
 			if (customIndex >= 0 && parts[customIndex + 1]) return parts[customIndex + 1];
-			const gjjIndex = parts.findIndex((part) => /^ComfyUI_GJJ_Nodes$/i.test(part));
-			if (gjjIndex >= 0) return "ComfyUI_GJJ_Nodes";
+			const framIndex = parts.findIndex((part) => /^Comfyui_CC_Fram$/i.test(part));
+			if (framIndex >= 0) return "Comfyui_CC_Fram";
 			if (parts[0]) return parts[0];
 		}
 		const category = nodeCategoryName(node);
@@ -977,8 +977,9 @@ import { api } from "/scripts/api.js";
 		}
 		settings.sortMode = choice(workflowSettings.sort_mode || workflowSettings.sortMode || settings.sortMode, SORT_MODE_LABELS, DEFAULT_SORT_MODE);
 		settings.filterMode = DEFAULT_FILTER_MODE;
-		if (workflowSettings.search_text != null || workflowSettings.searchText != null) {
-			settings.searchText = String(workflowSettings.search_text ?? workflowSettings.searchText ?? "").slice(0, 160);
+		const backendSearchText = workflowSettings.search_text ?? workflowSettings.searchText;
+		if (backendSearchText != null && String(backendSearchText).trim()) {
+			settings.searchText = String(backendSearchText).slice(0, 160);
 		}
 		const backendPageSize = workflowSettings.page_size ?? workflowSettings.pageSize;
 		settings.pageSize = pageSizeValue(backendPageSize === 12 ? DEFAULT_PAGE_SIZE : (backendPageSize ?? settings.pageSize));

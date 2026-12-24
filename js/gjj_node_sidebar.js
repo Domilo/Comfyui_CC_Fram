@@ -3,7 +3,7 @@ import { api } from "../../../scripts/api.js";
 
 const TAB_ID = "gjj-node-library";
 const DRAG_TYPE = "application/x-gjj-node-type";
-const ICON_URL = "./extensions/ComfyUI_GJJ_Nodes/gjj_sidebar_icon.png";
+const ICON_URL = "./extensions/Comfyui_CC_Fram/gjj_sidebar_icon.png";
 const FLAT_INITIAL_BATCH_SIZE = 24;
 const FLAT_STREAM_BATCH_SIZE = 32;
 

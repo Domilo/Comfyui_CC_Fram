@@ -416,6 +416,8 @@ def _import_gjj_node_module(module_name: str):
     if __package__:
         candidates.append(f"{__package__}.{module_name}")
     candidates.extend([
+        f"custom_nodes.Comfyui_CC_Fram.nodes.{module_name}",
+        f"Comfyui_CC_Fram.nodes.{module_name}",
         f"custom_nodes.ComfyUI_GJJ_Nodes.nodes.{module_name}",
         f"ComfyUI_GJJ_Nodes.nodes.{module_name}",
         f"nodes.{module_name}",

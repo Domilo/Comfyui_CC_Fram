@@ -2238,7 +2238,7 @@ def _load_convrot_quantized_diffusion_model(model_name: str, weight_dtype: str =
             from .gjj_padded_convrot_runtime import PADDED_CONVROT_AVAILABLE, _PATCH_ERROR
         except Exception as exc:
             raise RuntimeError(
-                "该模型使用 GJJ 填充式 INT4 ConvRot，需要启用 ComfyUI_GJJ_Nodes 后重启 ComfyUI。"
+                "该模型使用 CC Fram 填充式 INT4 ConvRot，需要启用 Comfyui_CC_Fram 后重启 ComfyUI。"
             ) from exc
         if not PADDED_CONVROT_AVAILABLE:
             raise RuntimeError(

@@ -33,7 +33,7 @@ import { api } from "/scripts/api.js";
     ];
 
     const STYLE_ID = "gjj-multiangle-camera-styles";
-    const THREE_SCRIPT_URL = "/extensions/ComfyUI_GJJ_Nodes/three.umd.js";
+    const THREE_SCRIPT_URL = "/extensions/Comfyui_CC_Fram/three.umd.js";
     let threeLoadPromise = null;
 
     function injectStyles() {

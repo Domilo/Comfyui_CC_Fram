@@ -68,6 +68,7 @@ def _is_gjj_vendored_model(model):
     return (
         ".vendor.wanvideo_wrapper." in module_name
         or module_name.startswith("vendor.wanvideo_wrapper")
+        or module_name.startswith("Comfyui_CC_Fram.vendor.wanvideo_wrapper")
         or module_name.startswith("ComfyUI_GJJ_Nodes.vendor.wanvideo_wrapper")
     )
 
@@ -84,7 +85,7 @@ def _source_wanvideo_sampler_if_loaded(model, class_name="WanVideoSampler"):
         return None
     module_name = str(getattr(sampler_cls, "__module__", "") or "")
     if ".vendor.wanvideo_wrapper." in module_name or module_name.startswith(
-        "ComfyUI_GJJ_Nodes.vendor.wanvideo_wrapper"
+        ("Comfyui_CC_Fram.vendor.wanvideo_wrapper", "ComfyUI_GJJ_Nodes.vendor.wanvideo_wrapper")
     ):
         return None
     try:

@@ -5,8 +5,8 @@
     "filename_template": "{title}_{yyyy}{MM}{dd}_{HH}{mm}{ss}.png",
     "sort_mode": "mtime_desc",
     "filter_mode": "openable",
-    "search_text": "ming",
-    "page_size": 8,
+    "search_text": "",
+    "page_size": 24,
     "image_format": "png",
     "jpeg_quality": 0.86
   },
@@ -222,7 +222,7 @@
   },
   "node_color_theme": {
     "version": 1,
-    "selected_style_id": "balanced",
+    "selected_style_id": "dim",
     "custom_palette": [
       "#00AEEF",
       "#6F5CC4",
@@ -241,74 +241,74 @@
       {
         "id": "input",
         "label": "输入",
-        "styleId": "balanced",
-        "color": "#00AEEF"
+        "styleId": "dim",
+        "color": "#244D73"
       },
       {
         "id": "guide",
         "label": "引导",
-        "styleId": "balanced",
-        "color": "#6F5CC4"
+        "styleId": "dim",
+        "color": "#504287"
       },
       {
         "id": "sample",
         "label": "采样",
-        "styleId": "balanced",
-        "color": "#B8741A"
+        "styleId": "dim",
+        "color": "#77501E"
       },
       {
         "id": "output",
         "label": "输出",
-        "styleId": "balanced",
-        "color": "#2E8C61"
+        "styleId": "dim",
+        "color": "#236B4B"
       },
       {
         "id": "decode",
         "label": "解码",
-        "styleId": "balanced",
-        "color": "#38A86B"
+        "styleId": "dim",
+        "color": "#28705A"
       },
       {
         "id": "encode",
         "label": "编码",
-        "styleId": "balanced",
-        "color": "#3F8F88"
+        "styleId": "dim",
+        "color": "#315F58"
       },
       {
         "id": "model",
         "label": "模型",
-        "styleId": "balanced",
-        "color": "#7D56A8"
+        "styleId": "dim",
+        "color": "#5B3B78"
       },
       {
         "id": "prompt",
         "label": "提示",
-        "styleId": "balanced",
-        "color": "#7A5FA8"
+        "styleId": "dim",
+        "color": "#4E527C"
       },
       {
         "id": "image",
         "label": "图像",
-        "styleId": "balanced",
-        "color": "#2B86A6"
+        "styleId": "dim",
+        "color": "#255D69"
       },
       {
         "id": "video",
         "label": "视频",
-        "styleId": "balanced",
-        "color": "#9B6A22"
+        "styleId": "dim",
+        "color": "#735222"
       },
       {
         "id": "audio",
         "label": "音频",
-        "styleId": "balanced",
-        "color": "#6B6FAF"
+        "styleId": "dim",
+        "color": "#56693C"
       },
       {
         "id": "tool",
         "label": "工具",
-        "styleId": "balanced",
-        "color": "#59636B"
+        "styleId": "dim",
+        "color": "#424B52"
       }
     ]
   }
