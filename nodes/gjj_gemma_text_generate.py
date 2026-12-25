@@ -574,11 +574,27 @@ def _generate_text(
     except Exception as exc:
         raise RuntimeError(f"调用 ComfyUI 官方 TextGenerate 失败：{exc}") from exc
 
+    reasoning_fallback = {"used": False}
+
     def output_text(output: Any) -> str:
+        # ComfyUI 0.49+ 的官方 TextGenerate 返回 io.NodeOutput(text, reasoning, state)：
+        # .result 是 args 元组，第一项是 </think> 之后的正文，第二项是思考段。
+        # thinking 开启且 max_length 被思考段耗尽时正文为空、思考段有内容，
+        # 旧逻辑只取第一项会误报「返回空内容」。
         result = getattr(output, "result", output)
-        if isinstance(result, (tuple, list)):
-            return str(result[0] if result else "")
-        return str(result or "")
+        if not isinstance(result, (tuple, list)):
+            return str(result or "")
+        body = str(result[0] or "") if result else ""
+        reasoning = str(result[1] or "") if len(result) > 1 else ""
+        if not body.strip() and reasoning.strip():
+            reasoning_fallback["used"] = True
+            print(
+                "[GJJ GemmaTextGenerate] 官方正文为空，回退使用思考段: "
+                f"reasoning_chars={len(reasoning)}",
+                flush=True,
+            )
+            return reasoning
+        return body
 
     raw_text = output_text(official_output)
     print(
@@ -590,7 +606,7 @@ def _generate_text(
         flush=True,
     )
     text = _strip_after_think_end(raw_text)
-    if not thinking_enabled:
+    if not thinking_enabled or reasoning_fallback["used"]:
         text = _clean_no_think_output(text, effective_prompt)
     if not str(text or "").strip():
         recovered = _recover_generated_body(raw_text, effective_prompt)
